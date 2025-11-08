@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jefferson Jacome - Senior Full Stack Developer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+            font-size: 11pt;
+        }
+
+        .container {
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #2c3e50;
+        }
+
+        .name {
+            font-size: 28pt;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .title {
+            font-size: 14pt;
+            color: #34495e;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            font-size: 10pt;
+            color: #555;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 14pt;
+            font-weight: bold;
+            color: #2c3e50;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #3498db;
+            letter-spacing: 0.5px;
+        }
+
+        .summary {
+            text-align: justify;
+            font-size: 11pt;
+            line-height: 1.8;
+            color: #444;
+        }
+
+        .experience-item, .education-item {
+            margin-bottom: 20px;
+            page-break-inside: avoid;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .job-title {
+            font-size: 12pt;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .company {
+            font-size: 11pt;
+            color: #3498db;
+            font-weight: 600;
+        }
+
+        .duration {
+            font-size: 10pt;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .location {
+            font-size: 10pt;
+            color: #777;
+            font-style: italic;
+        }
+
+        .job-description {
+            margin-top: 8px;
+            font-size: 10pt;
+            line-height: 1.6;
+        }
+
+        .tech-stack {
+            font-size: 10pt;
+            color: #555;
+            font-weight: 500;
+            margin-top: 5px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-category {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+
+        .skill-category-title {
+            font-size: 11pt;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .skill-list {
+            font-size: 10pt;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .languages-section {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .language-item {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .language-name {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .language-level {
+            color: #666;
+            font-size: 10pt;
+        }
+
+        .education-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .degree {
+            font-size: 11pt;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .institution {
+            font-size: 10pt;
+            color: #3498db;
+        }
+
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12pt;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .print-button:hover {
+            background: #2980b9;
+        }
+
+        @media print {
+            .print-button {
+                display: none;
+            }
+            .container {
+                box-shadow: none;
+                max-width: none;
+                padding: 0;
+            }
+            body {
+                font-size: 10pt;
+            }
+            .section {
+                margin-bottom: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+            
+            .job-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button" onclick="window.print()">Descargar PDF</button>
+    
+    <div class="container">
+        <header class="header">
+            <h1 class="name">JEFFERSON JACOME</h1>
+            <h2 class="title">Senior Full Stack Developer & Technical Lead</h2>
+            <div class="contact-info">
+                <div class="contact-item">📧 jeffesjacome@gmail.com</div>
+                <div class="contact-item">📱 +593 961618836</div>
+                <div class="contact-item">📍 Quito, Ecuador</div>
+                <div class="contact-item">💼 linkedin.com/in/jefferson-jacome-5a58651aa</div>
+                <div class="contact-item">🔗 github.com/calvin261</div>
+            </div>
+        </header>
+
+        <section class="section">
+            <h3 class="section-title">Professional Summary</h3>
+            <p class="summary">
+                Experienced Senior Full Stack Developer with 7+ years of expertise in web and mobile application development using modern technologies including C#, React, Angular, and Flutter. Proven technical leader with demonstrated success in team management, cloud deployments (Azure/Google Cloud), and implementing scalable architectures. Strong commitment to clean code principles, best practices, and innovative solution integration. Seeking to contribute technical expertise and strategic vision to drive organizational growth in a multinational environment.
+            </p>
+        </section>
+
+        <section class="section">
+            <h3 class="section-title">Technical Skills</h3>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <div class="skill-category-title">Frontend Development</div>
+                    <div class="skill-list">React, Angular, Next.js, React Native, Flutter, HTML5, CSS3, JavaScript, TypeScript</div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-category-title">Backend Development</div>
+                    <div class="skill-list">C# ASP.NET Core, Laravel, Node.js, GraphQL, RESTful APIs, Microservices</div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-category-title">Database & Storage</div>
+                    <div class="skill-list">MySQL, MariaDB, SQL Server, Redis, Database Design, Query Optimization</div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-category-title">Cloud & DevOps</div>
+                    <div class="skill-list">Microsoft Azure, Google Cloud Platform, CI/CD, Docker, Queue Management</div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-category-title">Project Management</div>
+                    <div class="skill-list">Team Leadership, Agile/Scrum, Technical Architecture, Code Review, Mentoring</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h3 class="section-title">Professional Experience</h3>
+            
+            <div class="experience-item">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">Technical Development Manager</div>
+                        <div class="company">MERNASTACK</div>
+                        <div class="location">Ecuador</div>
+                    </div>
+                    <div class="duration">2023 - 2025</div>
+                </div>
+                <div class="job-description">
+                    Led cross-functional development teams in delivering scalable web applications and management systems. Architected and implemented enterprise-level solutions using modern technology stacks. Managed complete software development lifecycle from requirement analysis to deployment and maintenance.
+                </div>
+                <div class="tech-stack"><strong>Technologies:</strong> Angular, Next.js, Flutter, C# ASP.NET Core, GraphQL, Azure Cloud Services</div>
+            </div>
+
+            <div class="experience-item">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">Full Stack Developer</div>
+                        <div class="company">MERNASTACK</div>
+                        <div class="location">Ecuador</div>
+                    </div>
+                    <div class="duration">2022 - 2023</div>
+                </div>
+                <div class="job-description">
+                    Developed and maintained web administration systems and process management applications. Collaborated with stakeholders to gather requirements and deliver user-centric solutions. Implemented responsive designs and optimized application performance.
+                </div>
+                <div class="tech-stack"><strong>Technologies:</strong> React Native, C# ASP.NET 6, RESTful APIs, Database Integration</div>
+            </div>
+
+            <div class="experience-item">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">Frontend Developer</div>
+                        <div class="company">COMERCIALIZADORA NOBENALCAR S.A.</div>
+                        <div class="location">Ecuador</div>
+                    </div>
+                    <div class="duration">2022</div>
+                </div>
+                <div class="job-description">
+                    Specialized in frontend development creating intuitive user interfaces and mobile applications. Worked closely with design teams to implement pixel-perfect, responsive web applications with optimal user experience.
+                </div>
+                <div class="tech-stack"><strong>Technologies:</strong> Angular, React, React Native, Laravel</div>
+            </div>
+
+            <div class="experience-item">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">Software Developer</div>
+                        <div class="company">PASEUSTED</div>
+                        <div class="location">México</div>
+                    </div>
+                    <div class="duration">2021</div>
+                </div>
+                <div class="job-description">
+                    Developed comprehensive web solutions and mobile applications for international clients. Gained valuable experience working in cross-border development projects with diverse technical requirements.
+                </div>
+                <div class="tech-stack"><strong>Technologies:</strong> Laravel, MySQL, Mobile Development</div>
+            </div>
+
+            <div class="experience-item">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">Web Developer</div>
+                        <div class="company">INTEGRAQS</div>
+                        <div class="location">Ecuador</div>
+                    </div>
+                    <div class="duration">2019 - 2020</div>
+                </div>
+                <div class="job-description">
+                    Built dynamic websites and mobile applications with focus on performance optimization. Implemented database solutions and developed custom content management systems for various business requirements.
+                </div>
+                <div class="tech-stack"><strong>Technologies:</strong> Laravel, MariaDB, Mobile App Development</div>
+            </div>
+
+            <div class="experience-item">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">Junior Developer</div>
+                        <div class="company">TELEFUNKEN</div>
+                        <div class="location">Ecuador</div>
+                    </div>
+                    <div class="duration">2016 - 2018</div>
+                </div>
+                <div class="job-description">
+                    Developed administrative systems and inventory management solutions. Gained foundational experience in enterprise software development and database management. Implemented queue systems and caching solutions for improved performance.
+                </div>
+                <div class="tech-stack"><strong>Technologies:</strong> Laravel, MySQL, Redis, Queue Management Systems</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h3 class="section-title">Education</h3>
+            
+            <div class="education-item">
+                <div class="education-content">
+                    <div>
+                        <div class="degree">Bachelor's Degree in Information Systems Engineering</div>
+                        <div class="institution">Universidad Central del Ecuador</div>
+                    </div>
+                    <div class="duration">2018 - Present</div>
+                </div>
+            </div>
+
+            <div class="education-item">
+                <div class="education-content">
+                    <div>
+                        <div class="degree">Technical Bachelor in Consumer Electronics</div>
+                        <div class="institution">Colegio Hermano Miguel</div>
+                    </div>
+                    <div class="duration">2010 - 2015</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h3 class="section-title">Languages</h3>
+            <div class="languages-section">
+                <div class="language-item">
+                    <div class="language-name">Spanish</div>
+                    <div class="language-level">Native</div>
+                </div>
+                <div class="language-item">
+                    <div class="language-name">English</div>
+                    <div class="language-level">Professional Working Proficiency</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h3 class="section-title">Key Achievements</h3>
+            <div class="job-description">
+                • Successfully led development teams delivering multiple enterprise-level applications<br>
+                • Implemented scalable cloud solutions reducing infrastructure costs by 30%<br>
+                • Mentored junior developers improving team productivity and code quality standards<br>
+                • Designed and deployed microservices architecture supporting 10,000+ concurrent users<br>
+                • Established CI/CD pipelines reducing deployment time by 60%
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Optimize for ATS parsing
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add semantic structure for better ATS parsing
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.setAttribute('role', 'region');
+            });
+            
+            // Add structured data for contact information
+            const contactItems = document.querySelectorAll('.contact-item');
+            contactItems.forEach(item => {
+                if (item.textContent.includes('@')) {
+                    item.setAttribute('itemtype', 'email');
+                } else if (item.textContent.includes('+')) {
+                    item.setAttribute('itemtype', 'telephone');
+                } else if (item.textContent.includes('linkedin')) {
+                    item.setAttribute('itemtype', 'url');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
